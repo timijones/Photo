@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm, family-friendly color palette */
+  --cream: #faf8f5;
+  --cream-dark: #f5f0e8;
+  --sage: #87a878;
+  --sage-light: #a8c49a;
+  --sage-dark: #6b8a5e;
+  --sky: #7db4c9;
+  --sky-light: #a5d1e0;
+  --sky-dark: #5a9bb3;
+  --terracotta: #c4846c;
+  --terracotta-light: #dba590;
+  --terracotta-dark: #a66b54;
+  --stone: #44403c;
+  --stone-light: #78716c;
+  --stone-lighter: #a8a29e;
+
+  --background: var(--cream);
+  --foreground: var(--stone);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-dark: var(--sage-dark);
+  --color-sky: var(--sky);
+  --color-sky-light: var(--sky-light);
+  --color-sky-dark: var(--sky-dark);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-light: var(--terracotta-light);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stone-lighter);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stone-light);
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Card styles - scrapbook aesthetic */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(68, 64, 60, 0.08);
+  border: 1px solid var(--cream-dark);
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(68, 64, 60, 0.12);
+}
+
+/* Button base styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--sage-dark);
+}
+
+.btn-secondary {
+  background: var(--cream-dark);
+  color: var(--stone);
+}
+
+.btn-secondary:hover {
+  background: var(--stone-lighter);
+  color: white;
+}
+
+/* Input styles */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--cream-dark);
+  border-radius: 8px;
+  background: white;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  border-color: var(--sage);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--stone-lighter);
+}
+
+/* Reaction emoji style - organic/hand-drawn feel */
+.reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  background: var(--cream-dark);
+  transition: all 0.2s ease;
+}
+
+.reaction-btn:hover {
+  background: var(--sage-light);
+  transform: scale(1.1);
+}
+
+.reaction-btn.active {
+  background: var(--sage);
+  color: white;
+}
